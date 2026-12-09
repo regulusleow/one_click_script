@@ -1564,7 +1564,7 @@ function getHTTPSCertificateWithAcme(){
         ${configSSLAcmeScriptPath}/acme.sh --register-account -m ${acmeSSLRegisterEmailInput} --server google --eab-kid ${isDomainSSLGoogleEABIdInput} --eab-hmac-key ${isDomainSSLGoogleEABKeyInput}
     else
         acmeSSLServerName="letsencrypt"
-        #${configSSLAcmeScriptPath}/acme.sh --issue -d ${configSSLDomain} --webroot ${configWebsitePath} --keylength ec-256 --days 89 --server letsencrypt
+        #${configSSLAcmeScriptPath}/acme.sh --issue -d ${configSSLDomain} --webroot ${configWebsitePath} --keylength ec-384 --days 89 --server letsencrypt
     fi
 
 
@@ -1631,7 +1631,7 @@ function getHTTPSCertificateWithAcme(){
             green " 开始申请证书 acme.sh 通过 http standalone mode 从 ${acmeSSLServerName} 申请, 请确保80端口不被占用 "
 
             echo
-            ${configSSLAcmeScriptPath}/acme.sh --issue -d ${configSSLDomain} --standalone --keylength ec-256 --days ${acmeSSLDays} --server ${acmeSSLServerName}
+            ${configSSLAcmeScriptPath}/acme.sh --issue -d ${configSSLDomain} --standalone --keylength ec-384 --days ${acmeSSLDays} --server ${acmeSSLServerName}
 
         elif [[ ${acmeSSLHttpWebrootMode} == "webroot" ]] ; then
             green " 开始申请证书, acme.sh 通过 http webroot mode 从 ${acmeSSLServerName} 申请, 请确保web服务器 例如 nginx 已经运行在80端口 "
@@ -1648,13 +1648,13 @@ function getHTTPSCertificateWithAcme(){
             fi
 
             echo
-            ${configSSLAcmeScriptPath}/acme.sh --issue -d ${configSSLDomain} --webroot ${configWebsitePath} --keylength ec-256 --days ${acmeSSLDays} --server ${acmeSSLServerName}
+            ${configSSLAcmeScriptPath}/acme.sh --issue -d ${configSSLDomain} --webroot ${configWebsitePath} --keylength ec-384 --days ${acmeSSLDays} --server ${acmeSSLServerName}
 
         elif [[ ${acmeSSLHttpWebrootMode} == "nginx" ]] ; then
             green " 开始申请证书, acme.sh 通过 http nginx mode 从 ${acmeSSLServerName} 申请, 请确保web服务器 nginx 已经运行 "
 
             echo
-            ${configSSLAcmeScriptPath}/acme.sh --issue -d ${configSSLDomain} --nginx --keylength ec-256 --days ${acmeSSLDays} --server ${acmeSSLServerName}
+            ${configSSLAcmeScriptPath}/acme.sh --issue -d ${configSSLDomain} --nginx --keylength ec-384 --days ${acmeSSLDays} --server ${acmeSSLServerName}
 
         elif [[ ${acmeSSLHttpWebrootMode} == "webrootran" ]] ; then
 
@@ -1685,7 +1685,7 @@ function getHTTPSCertificateWithAcme(){
 
             green " 开始申请证书, acme.sh 通过 http webroot mode 从 ${acmeSSLServerName} 申请, 并使用 ran 作为临时的web服务器 "
             echo
-            ${configSSLAcmeScriptPath}/acme.sh --issue -d ${configSSLDomain} --webroot ${configWebsitePath} --keylength ec-256 --days ${acmeSSLDays} --server ${acmeSSLServerName}
+            ${configSSLAcmeScriptPath}/acme.sh --issue -d ${configSSLDomain} --webroot ${configWebsitePath} --keylength ec-384 --days ${acmeSSLDays} --server ${acmeSSLServerName}
 
             sleep 4
             ps -C ${ranDownloadFileName} -o pid= | xargs -I {} kill {}
@@ -1732,7 +1732,7 @@ function getHTTPSCertificateWithAcme(){
         fi
 
         echo
-        ${configSSLAcmeScriptPath}/acme.sh --issue -d "${configSSLDomain}" --dns ${acmeSSLDNSProvider} --force --keylength ec-256 --server ${acmeSSLServerName} --debug
+        ${configSSLAcmeScriptPath}/acme.sh --issue -d "${configSSLDomain}" --dns ${acmeSSLDNSProvider} --force --keylength ec-384 --server ${acmeSSLServerName} --debug
 
     fi
 
@@ -5004,7 +5004,7 @@ EOM
 
 
 function v2rayRouteRule(){
-    site_LIST=("google" "openai" "anthropic" "twitter" "netflix" "disney" "youtube" "spotify" "pornhub" )
+    site_LIST=("google" "openai" "anthropic" "xai" "twitter" "netflix" "disney" "youtube" "spotify" "pornhub" )
 
     V2rayUnlockSiteRuleV6Text=""
     V2rayUnlockSiteRuleSock5Text=""
@@ -5024,6 +5024,9 @@ function v2rayRouteRule(){
 
         elif [[ "${site}" == "anthropic" ]]; then
         yellow " 请选择 解锁 Anthropic Claude AI 方式"
+
+        elif [[ "${site}" == "xai" ]]; then
+        yellow " 请选择 解锁 xai 方式"
 
         elif [[ "${site}" == "twitter" ]]; then
         yellow " 请选择 解锁 Twitter 方式"
